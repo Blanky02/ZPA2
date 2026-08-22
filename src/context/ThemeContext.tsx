@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
 import { ThemeProvider as MuiThemeProvider, createTheme, PaletteMode } from '@mui/material';
-import { green, grey } from '@mui/material/colors';
+import { green } from '@mui/material/colors';
 
 type ThemeContextType = {
   mode: PaletteMode;

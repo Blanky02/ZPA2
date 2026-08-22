@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Box, Typography, Chip } from '@mui/material';
-import { Stop, StopTime } from '../../types';
+import { Stop } from '../../types';
 
 interface StopItemProps {
   stop: Stop;
@@ -13,9 +13,9 @@ export const StopItem: React.FC<StopItemProps> = ({ stop, dayType }) => {
     return stop.times.filter(t => t.dayTypes?.includes(dayType));
   }, [stop.times, dayType]);
 
-  const now = new Date();
   const nextDeparture = useMemo(() => {
     if (filteredTimes.length === 0) return null;
+    const now = new Date();
     const nowMinutes = now.getHours() * 60 + now.getMinutes();
     for (const t of filteredTimes) {
       const [h, m] = t.time.split(':').map(Number);
@@ -23,7 +23,7 @@ export const StopItem: React.FC<StopItemProps> = ({ stop, dayType }) => {
       if (depMinutes >= nowMinutes) return t.time;
     }
     return filteredTimes[0]?.time || null;
-  }, [filteredTimes, now]);
+  }, [filteredTimes]);
 
   return (
     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', py: 1, borderBottom: 1, borderColor: 'divider', '&:last-child': { borderBottom: 'none' } }}>

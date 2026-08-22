@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Typography, Chip, FormControl, Select, MenuItem, Button, Paper } from '@mui/material';
+import { Box, Typography, FormControl, Select, MenuItem, Button, Paper } from '@mui/material';
 import { Refresh } from '@mui/icons-material';
 import { useDataContext } from '../../context/DataContext';
 import { StopItem } from './StopItem';
-import { Direction } from '../../types';
 
 interface ScheduleViewProps {
   lineId: string;
@@ -39,9 +38,8 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ lineId, onBack }) =>
   };
 
   const handleRefresh = () => {
-    // Forced re-render by changing state (simulate refresh)
+    // Wymuszenie odświeżenia poprzez zmianę stanu
     setDayType(dayType === 'all' ? 'weekday' : 'all');
-    // Actually we just reset the filter to trigger re-evaluation
     setFilter({ ...filter, lineId, directionId: selectedDirectionId });
   };
 

@@ -1,4 +1,4 @@
-import { AppData, DayOfWeek } from '../types';
+import { AppData } from '../types';
 
 // Przykładowe dane z rozszerzoną strukturą – dni tygodnia i przewoźnicy
 export const initialData: AppData = {
