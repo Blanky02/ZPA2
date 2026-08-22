@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, ReactNode, useMemo } from 'react';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { AppData, Line, Direction, Favorite, FavoriteLine, FavoriteStop, ScheduleFilter, DayType, DayOfWeek, isFavoriteLine, isFavoriteStop } from '../types';
-import { getGtfsData } from '../data/useGtfsData';
+import { initialData } from '../data/data';
 
 type DataContextType = {
   data: AppData;
@@ -34,7 +34,7 @@ const loadFavorites = (): Favorite[] => {
 };
 
 export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [data] = useState<AppData>(() => getGtfsData());
+  const [data] = useState<AppData>(initialData);
   const [favorites, setFavorites] = useState<Favorite[]>(loadFavorites);
   const [filter, setFilter] = useState<ScheduleFilter>({
     lineId: '',
