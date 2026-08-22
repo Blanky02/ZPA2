@@ -4,11 +4,11 @@ export type DayType = 'weekday' | 'weekend' | 'holiday' | 'all';
 export interface StopTime {
   time: string; // HH:MM
   dayTypes?: DayType[];
-  daysOfWeek?: DayOfWeek[]; // opcjonalnie precyzyjne dni
+  daysOfWeek?: DayOfWeek[];
 }
 
 export interface Stop {
-  id: string; // unikalny identyfikator przystanku
+  id: string;
   name: string;
   times: StopTime[];
   coordinates?: [number, number];
@@ -38,7 +38,7 @@ export interface ScheduleFilter {
   lineId: string;
   directionId: string;
   dayType: DayType;
-  dayOfWeek?: DayOfWeek; // dla widoku tygodniowego
+  dayOfWeek?: DayOfWeek;
 }
 
 export interface FavoriteLine {

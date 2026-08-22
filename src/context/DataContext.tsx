@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { AppData, Line, Direction, Favorite, FavoriteLine, FavoriteStop, ScheduleFilter, DayType, DayOfWeek, Stop, isFavoriteLine, isFavoriteStop } from '../types';
+import { AppData, Line, Direction, Favorite, FavoriteLine, FavoriteStop, ScheduleFilter, DayType, DayOfWeek, Stop, isFavoriteLine as isFavoriteLineGuard, isFavoriteStop as isFavoriteStopGuard } from '../types';
 import { initialData } from '../data/data';
 
 type DataContextType = {
@@ -44,10 +44,10 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const toggleFavoriteLine = (lineId: string, directionId?: string) => {
     setFavorites((prev) => {
-      const exists = prev.some(f => isFavoriteLine(f) && f.lineId === lineId && f.directionId === directionId);
+      const exists = prev.some(f => isFavoriteLineGuard(f) && f.lineId === lineId && f.directionId === directionId);
       let newFavs: Favorite[];
       if (exists) {
-        newFavs = prev.filter(f => !(isFavoriteLine(f) && f.lineId === lineId && f.directionId === directionId));
+        newFavs = prev.filter(f => !(isFavoriteLineGuard(f) && f.lineId === lineId && f.directionId === directionId));
       } else {
         newFavs = [...prev, { lineId, directionId } as FavoriteLine];
       }
@@ -58,10 +58,10 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const toggleFavoriteStop = (stopId: string, stopName: string, lineId: string, directionId: string) => {
     setFavorites((prev) => {
-      const exists = prev.some(f => isFavoriteStop(f) && f.stopId === stopId);
+      const exists = prev.some(f => isFavoriteStopGuard(f) && f.stopId === stopId);
       let newFavs: Favorite[];
       if (exists) {
-        newFavs = prev.filter(f => !(isFavoriteStop(f) && f.stopId === stopId));
+        newFavs = prev.filter(f => !(isFavoriteStopGuard(f) && f.stopId === stopId));
       } else {
         newFavs = [...prev, { stopId, stopName, lineId, directionId } as FavoriteStop];
       }
@@ -71,11 +71,11 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const isFavoriteLine = (lineId: string, directionId?: string) => {
-    return favorites.some(f => isFavoriteLine(f) && f.lineId === lineId && f.directionId === directionId);
+    return favorites.some(f => isFavoriteLineGuard(f) && f.lineId === lineId && f.directionId === directionId);
   };
 
   const isFavoriteStop = (stopId: string) => {
-    return favorites.some(f => isFavoriteStop(f) && f.stopId === stopId);
+    return favorites.some(f => isFavoriteStopGuard(f) && f.stopId === stopId);
   };
 
   const getLine = (id: string) => data.lines.find(l => l.id === id);
