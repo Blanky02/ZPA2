@@ -1,21 +1,21 @@
 {
   "name": "Żyrardów Bus PWA",
   "short_name": "ŻyrardówBus",
-  "description": "Rozkłady jazdy autobusów miejskich w Żyrardowie",
+  "description": "Rozkłady jazdy autobusów miejskich w Żyrardowie z mapą i ulubionymi",
   "start_url": "/index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#4d6bfe",
+  "background_color": "#f5f9f5",
+  "theme_color": "#2e7d32",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%234d6bfe'/><text x='50%' y='70%' font-size='120' text-anchor='middle' dominant-baseline='central' fill='white'>🚌</text></svg>",
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%232e7d32'/><text x='50%' y='70%' font-size='120' text-anchor='middle' dominant-baseline='central' fill='white'>🚌</text></svg>",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%234d6bfe'/><text x='50%' y='60%' font-size='320' text-anchor='middle' dominant-baseline='central' fill='white'>🚌</text></svg>",
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%232e7d32'/><text x='50%' y='60%' font-size='320' text-anchor='middle' dominant-baseline='central' fill='white'>🚌</text></svg>",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"

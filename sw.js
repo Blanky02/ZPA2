@@ -1,13 +1,14 @@
-const CACHE_NAME = 'zyrardow-bus-v1';
+const CACHE_NAME = 'zyrardow-bus-v2';
 const ASSETS_TO_CACHE = [
   '/index.html',
   '/css/style.css',
   '/js/app.js',
   '/js/data.js',
-  '/manifest.json'
+  '/manifest.json',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
 ];
 
-// Instalacja Service Worker – zapisanie plików w cache
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -19,7 +20,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Aktywacja – usuwanie starych cache
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
@@ -35,7 +35,6 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Strategia: Cache First (zawsze najpierw cache, potem sieć)
 self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request)
@@ -43,9 +42,7 @@ self.addEventListener('fetch', (event) => {
         if (cachedResponse) {
           return cachedResponse;
         }
-        // Jeśli nie ma w cache, pobierz z sieci
         return fetch(event.request).catch(() => {
-          // Fallback – jeśli offline i brak cache, zwróć prosty komunikat
           return new Response('Offline – brak dostępu do zasobu.', { status: 503 });
         });
       })

@@ -6,46 +6,80 @@
   <title>Żyrardów Bus – PWA</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>" />
+  <!-- Leaflet CSS (dla mapy) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="css/style.css" />
-  <meta name="theme-color" content="#4d6bfe" />
+  <meta name="theme-color" content="#2e7d32" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 </head>
 <body>
   <div id="app">
-    <!-- Header -->
+    <!-- Header z zegarem i datą -->
     <header class="app-header">
-      <h1>🚌 Żyrardów Bus</h1>
-      <span class="header-sub">Rozkłady jazdy na żywo</span>
+      <div class="header-top">
+        <h1>🚌 Żyrardów Bus</h1>
+        <div class="header-clock" id="clock-display">
+          <span class="time" id="current-time">--:--</span>
+          <span class="date" id="current-date">---</span>
+        </div>
+      </div>
+      <div class="header-sub">Rozkłady jazdy na żywo</div>
     </header>
 
     <!-- Główny kontener widoków -->
     <main id="main-content">
-      <!-- Widok: Lista linii -->
-      <section id="view-lines" class="view active">
+      <!-- WIDOK: EKRAN GŁÓWNY (wyszukiwarka + ulubione) -->
+      <section id="view-home" class="view active">
         <div class="v-card filter-card">
-          <input type="text" id="search-line" placeholder="🔍 Szukaj linii lub przystanku..." class="v-input" />
+          <input type="text" id="search-line-home" placeholder="🔍 Szukaj linii lub przystanku..." class="v-input" />
         </div>
-        <div id="lines-container" class="lines-grid">
-          <!-- Dynamicznie generowane -->
-        </div>
-        <div class="info-note">
-          <span>⏱️ Czasy odjazdów są przykładowe. W rzeczywistości sprawdź tablicę na przystanku.</span>
-        </div>
-      </section>
-
-      <!-- Widok: Rozkład konkretnej linii -->
-      <section id="view-schedule" class="view">
-        <button id="back-to-lines" class="v-btn-outline" style="margin-bottom: 16px;">← Powrót do linii</button>
-        <div class="v-card" id="schedule-card">
-          <h2 id="schedule-line-name" class="v-title">Linia 1</h2>
-          <div id="schedule-stops-list">
+        <div id="favorites-section" class="favorites-section">
+          <h2 class="v-title">⭐ Ulubione</h2>
+          <div id="favorites-container" class="lines-grid">
             <!-- Dynamicznie generowane -->
           </div>
         </div>
+        <div id="all-lines-section">
+          <h2 class="v-title">🚌 Wszystkie linie</h2>
+          <div id="all-lines-container" class="lines-grid">
+            <!-- Dynamicznie generowane -->
+          </div>
+        </div>
+        <div class="info-note">
+          <span>⏱️ Czasy odjazdów są przykładowe. Kliknij linię, aby zobaczyć rozkład.</span>
+        </div>
       </section>
 
-      <!-- Widok: O aplikacji -->
+      <!-- WIDOK: ROZKŁAD LINII Z KIERUNKAMI -->
+      <section id="view-schedule" class="view">
+        <button id="back-to-home" class="v-btn-outline" style="margin-bottom: 16px;">← Powrót</button>
+        <div class="v-card" id="schedule-card">
+          <h2 id="schedule-line-name" class="v-title">Linia 1</h2>
+          <!-- Wybór kierunku -->
+          <div class="direction-selector">
+            <label for="direction-select" class="v-label">Kierunek:</label>
+            <select id="direction-select" class="v-input" style="width: auto; flex: 1;">
+              <option value="0">→ Dworzec → Modła</option>
+              <option value="1">← Modła → Dworzec</option>
+            </select>
+          </div>
+          <div id="schedule-stops-list">
+            <!-- Dynamicznie generowane -->
+          </div>
+          <button id="refresh-schedule" class="v-btn" style="margin-top: 12px; width: 100%;">🔄 Odśwież rozkład</button>
+        </div>
+      </section>
+
+      <!-- WIDOK: MAPA -->
+      <section id="view-map" class="view">
+        <div id="map-container" style="height: 70vh; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"></div>
+        <div class="v-card" style="margin-top: 12px;">
+          <p style="font-size: 0.9rem; color: #444;">📍 Kliknij na znacznik, aby zobaczyć nazwę przystanku.</p>
+        </div>
+      </section>
+
+      <!-- WIDOK: O APLIKACJI -->
       <section id="view-about" class="view">
         <div class="v-card">
           <h2 class="v-title">O aplikacji</h2>
@@ -60,9 +94,13 @@
 
     <!-- Dolna nawigacja -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-view="view-lines">
-        <span class="nav-icon">🚌</span>
-        <span class="nav-label">Linie</span>
+      <button class="nav-btn active" data-view="view-home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Główna</span>
+      </button>
+      <button class="nav-btn" data-view="view-map">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label">Mapa</span>
       </button>
       <button class="nav-btn" data-view="view-about">
         <span class="nav-icon">ℹ️</span>
@@ -71,6 +109,8 @@
     </nav>
   </div>
 
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>
