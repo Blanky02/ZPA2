@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Typography, FormControl, Select, MenuItem, Button, Paper, Tab, Tabs } from '@mui/material';
+import { Box, Typography, FormControl, Select, MenuItem, Button, Paper } from '@mui/material';
 import { Refresh, ViewWeek } from '@mui/icons-material';
 import { useDataContext } from '../../context/DataContext';
 import { StopItem } from './StopItem';
@@ -91,10 +91,8 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ lineId, onBack }) =>
         </Button>
       </Box>
 
-      {/* Ulubione przystanki – widoczne zawsze */}
       <FavoriteStops />
 
-      {/* Widok dzienny lub tygodniowy */}
       {viewMode === 'daily' ? (
         <Paper variant="outlined" sx={{ p: 1 }}>
           {stops.length > 0 ? (
