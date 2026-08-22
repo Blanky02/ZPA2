@@ -1,70 +1,36 @@
-# 🚌 Żyrardów Bus – React + Material UI v5
+# 🚌 Żyrardów Bus – React + Material UI v5 (z widokiem tygodniowym i ulubionymi przystankami)
 
-Nowoczesna aplikacja PWA dla komunikacji miejskiej w Żyrardowie. Przepisana na React z wykorzystaniem Material UI v5, TypeScript, kontekstem motywu (jasny/ciemny z zapamiętywaniem), rozszerzoną strukturą danych (dni tygodnia, przewoźnicy) oraz mapą Leaflet.
+Rozbudowana wersja aplikacji PWA dla komunikacji miejskiej w Żyrardowie. Zawiera pełną bazę linii (1–5), widok tygodniowy rozkładów, ulubione przystanki (nie tylko linie), rozbudowany ciemny motyw oraz obsługę offline.
 
-## ✨ Funkcje
+## Nowe funkcje
 
-- **React + TypeScript** – solidna baza kodu.
-- **Material UI v5** – komponenty zgodne z Material Design, motyw jasny/ciemny z przełącznikiem.
-- **PWA** – instalowalna, działa offline.
-- **Rozszerzone dane** – każdy przystanek ma czasy z podziałem na dni tygodnia i weekend.
-- **Mapa** – przystanki zaznaczone na mapie Leaflet.
-- **Ulubione** – zapisywane w localStorage.
-- **Wyszukiwarka** – po nazwach linii, numerach i przystankach.
-- **Wybór kierunku** – dla każdej linii.
-- **Wyróżnienie najbliższego odjazdu** – podświetlony na zielono.
+- **Pełna baza linii** – linie 1–5 z wieloma przystankami.
+- **Widok tygodniowy** – wybór dnia tygodnia i podgląd rozkładów.
+- **Ulubione przystanki** – dodawanie poszczególnych przystanków do ulubionych (nie tylko całych linii).
+- **Rozbudowany ciemny motyw** – lepsze kontrasty i spójność.
+- **Lepsza obsługa offline** – cache'owanie danych w Service Worker.
 
-## 🛠️ Technologie
-
-- React 18
-- TypeScript
-- Material UI v5 (Emotion)
-- Leaflet + react-leaflet
-- Service Worker (PWA)
-
-## 🚀 Uruchomienie
+## Instrukcja uruchomienia
 
 ```bash
 npm install
 npm start
 ```
 
-## 📦 Budowanie
+## Wdrożenie na Cloudflare Pages
 
-```
-npm run build
-```
+1. Wypchnij kod na GitHub.
+2. W Cloudflare Pages wybierz repozytorium.
+3. Ustaw **Build command**: `npm run build`, **Output directory**: `build`.
+4. Wdrożenie.
 
-## 🌐 Wdrożenie na Cloudflare Pages
+## Struktura danych
 
-1. Wypchnij repozytorium na GitHub.
-2. W Cloudflare Pages → **Create a project** → wybierz repo.
-3. **Build command**: `npm run build`
-4. **Output directory**: `build`
-5. Kliknij **Save and Deploy**.
+Dane znajdują się w `src/data/data.ts`. Możesz je rozszerzać o kolejne linie, przystanki i czasy. Dla każdego przystanku można zdefiniować czasy z podziałem na dni tygodnia (`dayTypes`) oraz opcjonalnie konkretne dni (`daysOfWeek`).
 
-## 📁 Struktura
+## Licencja
 
-```
-src/
-├── components/
-│   ├── Layout/         # Header, BottomNav, MainLayout
-│   ├── Lines/          # LinesList, LineCard, FavoritesSection
-│   ├── Schedule/       # ScheduleView, StopItem
-│   ├── Map/            # MapView
-│   └── About/          # AboutView
-├── context/            # ThemeContext, DataContext
-├── data/               # data.ts (przykładowe dane z dniami tygodnia)
-├── hooks/              # useLocalStorage
-├── types/              # TypeScript typy
-├── App.tsx
-├── index.tsx
-└── ...
-```
-
-## 📝 Dostosowanie danych
-
-Plik `src/data/data.ts` zawiera przykładowe dane. Możesz je rozbudować o więcej linii, przystanków i czasów z uwzględnieniem dni tygodnia.
+MIT – do wykorzystania i modyfikacji.
 
 ---
 

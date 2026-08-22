@@ -1,16 +1,19 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { AppData, Line, Direction, Favorite, ScheduleFilter } from '../types';
+import React, { createContext, useContext, useState, ReactNode, useMemo } from 'react';
+import { AppData, Line, Direction, Favorite, FavoriteLine, FavoriteStop, ScheduleFilter, DayType, DayOfWeek, isFavoriteLine, isFavoriteStop } from '../types';
 import { initialData } from '../data/data';
 
 type DataContextType = {
   data: AppData;
   favorites: Favorite[];
-  toggleFavorite: (lineId: string, directionId?: string) => void;
-  isFavorite: (lineId: string, directionId?: string) => boolean;
+  toggleFavoriteLine: (lineId: string, directionId?: string) => void;
+  toggleFavoriteStop: (stopId: string, stopName: string, lineId: string, directionId: string) => void;
+  isFavoriteLine: (lineId: string, directionId?: string) => boolean;
+  isFavoriteStop: (stopId: string) => boolean;
   getLine: (id: string) => Line | undefined;
   getDirection: (lineId: string, directionId: string) => Direction | undefined;
   filter: ScheduleFilter;
   setFilter: (filter: ScheduleFilter) => void;
+  getStopsForDay: (lineId: string, directionId: string, dayType: DayType, dayOfWeek?: DayOfWeek) => Stop[];
 };
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -23,7 +26,7 @@ export const useDataContext = () => {
 
 const loadFavorites = (): Favorite[] => {
   try {
-    const stored = localStorage.getItem('bus_favorites_mui');
+    const stored = localStorage.getItem('bus_favorites_mui_v2');
     return stored ? JSON.parse(stored) : [];
   } catch {
     return [];
@@ -39,41 +42,77 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     dayType: 'all',
   });
 
-  const toggleFavorite = (lineId: string, directionId?: string) => {
+  const toggleFavoriteLine = (lineId: string, directionId?: string) => {
     setFavorites((prev) => {
-      const exists = prev.some(f => f.lineId === lineId && f.directionId === directionId);
+      const exists = prev.some(f => isFavoriteLine(f) && f.lineId === lineId && f.directionId === directionId);
       let newFavs: Favorite[];
       if (exists) {
-        newFavs = prev.filter(f => !(f.lineId === lineId && f.directionId === directionId));
+        newFavs = prev.filter(f => !(isFavoriteLine(f) && f.lineId === lineId && f.directionId === directionId));
       } else {
-        newFavs = [...prev, { lineId, directionId }];
+        newFavs = [...prev, { lineId, directionId } as FavoriteLine];
       }
-      localStorage.setItem('bus_favorites_mui', JSON.stringify(newFavs));
+      localStorage.setItem('bus_favorites_mui_v2', JSON.stringify(newFavs));
       return newFavs;
     });
   };
 
-  const isFavorite = (lineId: string, directionId?: string) => {
-    return favorites.some(f => f.lineId === lineId && f.directionId === directionId);
+  const toggleFavoriteStop = (stopId: string, stopName: string, lineId: string, directionId: string) => {
+    setFavorites((prev) => {
+      const exists = prev.some(f => isFavoriteStop(f) && f.stopId === stopId);
+      let newFavs: Favorite[];
+      if (exists) {
+        newFavs = prev.filter(f => !(isFavoriteStop(f) && f.stopId === stopId));
+      } else {
+        newFavs = [...prev, { stopId, stopName, lineId, directionId } as FavoriteStop];
+      }
+      localStorage.setItem('bus_favorites_mui_v2', JSON.stringify(newFavs));
+      return newFavs;
+    });
+  };
+
+  const isFavoriteLine = (lineId: string, directionId?: string) => {
+    return favorites.some(f => isFavoriteLine(f) && f.lineId === lineId && f.directionId === directionId);
+  };
+
+  const isFavoriteStop = (stopId: string) => {
+    return favorites.some(f => isFavoriteStop(f) && f.stopId === stopId);
   };
 
   const getLine = (id: string) => data.lines.find(l => l.id === id);
-
   const getDirection = (lineId: string, directionId: string) => {
     const line = getLine(lineId);
     return line?.directions.find(d => d.id === directionId);
+  };
+
+  const getStopsForDay = (lineId: string, directionId: string, dayType: DayType, dayOfWeek?: DayOfWeek) => {
+    const dir = getDirection(lineId, directionId);
+    if (!dir) return [];
+    return dir.stops.map(stop => {
+      // Filtrowanie czasów w zależności od dayType i opcjonalnie dnia tygodnia
+      const filteredTimes = stop.times.filter(t => {
+        if (dayType === 'all') return true;
+        if (dayType === 'weekday') return t.dayTypes?.includes('weekday') ?? false;
+        if (dayType === 'weekend') return t.dayTypes?.includes('weekend') ?? false;
+        if (dayType === 'holiday') return t.dayTypes?.includes('holiday') ?? false;
+        return false;
+      });
+      return { ...stop, times: filteredTimes };
+    });
   };
 
   return (
     <DataContext.Provider value={{
       data,
       favorites,
-      toggleFavorite,
-      isFavorite,
+      toggleFavoriteLine,
+      toggleFavoriteStop,
+      isFavoriteLine,
+      isFavoriteStop,
       getLine,
       getDirection,
       filter,
       setFilter,
+      getStopsForDay,
     }}>
       {children}
     </DataContext.Provider>

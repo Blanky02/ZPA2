@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Typography, FormControl, Select, MenuItem, Button, Paper } from '@mui/material';
-import { Refresh } from '@mui/icons-material';
+import { Box, Typography, FormControl, Select, MenuItem, Button, Paper, Tab, Tabs } from '@mui/material';
+import { Refresh, ViewWeek } from '@mui/icons-material';
 import { useDataContext } from '../../context/DataContext';
 import { StopItem } from './StopItem';
+import { WeekView } from '../WeekView/WeekView';
+import { FavoriteStops } from '../Favorites/FavoriteStops';
 
 interface ScheduleViewProps {
   lineId: string;
@@ -10,10 +12,11 @@ interface ScheduleViewProps {
 }
 
 export const ScheduleView: React.FC<ScheduleViewProps> = ({ lineId, onBack }) => {
-  const { getLine, filter, setFilter } = useDataContext();
+  const { getLine, filter, setFilter, getStopsForDay } = useDataContext();
   const line = getLine(lineId);
   const [selectedDirectionId, setSelectedDirectionId] = useState<string>('');
   const [dayType, setDayType] = useState<'weekday' | 'weekend' | 'holiday' | 'all'>('all');
+  const [viewMode, setViewMode] = useState<'daily' | 'weekly'>('daily');
 
   useEffect(() => {
     if (line && line.directions.length > 0) {
@@ -31,6 +34,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ lineId, onBack }) =>
   }
 
   const currentDirection = line.directions.find(d => d.id === selectedDirectionId);
+  const stops = currentDirection ? getStopsForDay(lineId, selectedDirectionId, dayType) : [];
 
   const handleDirectionChange = (id: string) => {
     setSelectedDirectionId(id);
@@ -38,7 +42,6 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ lineId, onBack }) =>
   };
 
   const handleRefresh = () => {
-    // Wymuszenie odświeżenia poprzez zmianę stanu
     setDayType(dayType === 'all' ? 'weekday' : 'all');
     setFilter({ ...filter, lineId, directionId: selectedDirectionId });
   };
@@ -78,14 +81,34 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ lineId, onBack }) =>
         <Button variant="contained" size="small" onClick={handleRefresh} startIcon={<Refresh />}>
           Odśwież
         </Button>
+        <Button
+          variant={viewMode === 'weekly' ? 'contained' : 'outlined'}
+          size="small"
+          onClick={() => setViewMode(viewMode === 'daily' ? 'weekly' : 'daily')}
+          startIcon={<ViewWeek />}
+        >
+          {viewMode === 'daily' ? 'Tydzień' : 'Dzień'}
+        </Button>
       </Box>
 
-      {currentDirection && (
+      {/* Ulubione przystanki – widoczne zawsze */}
+      <FavoriteStops />
+
+      {/* Widok dzienny lub tygodniowy */}
+      {viewMode === 'daily' ? (
         <Paper variant="outlined" sx={{ p: 1 }}>
-          {currentDirection.stops.map((stop, idx) => (
-            <StopItem key={idx} stop={stop} dayType={dayType} />
-          ))}
+          {stops.length > 0 ? (
+            stops.map((stop, idx) => (
+              <StopItem key={idx} stop={stop} dayType={dayType} lineId={lineId} directionId={selectedDirectionId} />
+            ))
+          ) : (
+            <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center', py: 2 }}>
+              Brak rozkładu dla wybranego filtru.
+            </Typography>
+          )}
         </Paper>
+      ) : (
+        <WeekView lineId={lineId} directionId={selectedDirectionId} />
       )}
     </Box>
   );
