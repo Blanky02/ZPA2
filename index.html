@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Żyrardów Bus – PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#4d6bfe" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>🚌 Żyrardów Bus</h1>
+      <span class="header-sub">Rozkłady jazdy na żywo</span>
+    </header>
+
+    <!-- Główny kontener widoków -->
+    <main id="main-content">
+      <!-- Widok: Lista linii -->
+      <section id="view-lines" class="view active">
+        <div class="v-card filter-card">
+          <input type="text" id="search-line" placeholder="🔍 Szukaj linii lub przystanku..." class="v-input" />
+        </div>
+        <div id="lines-container" class="lines-grid">
+          <!-- Dynamicznie generowane -->
+        </div>
+        <div class="info-note">
+          <span>⏱️ Czasy odjazdów są przykładowe. W rzeczywistości sprawdź tablicę na przystanku.</span>
+        </div>
+      </section>
+
+      <!-- Widok: Rozkład konkretnej linii -->
+      <section id="view-schedule" class="view">
+        <button id="back-to-lines" class="v-btn-outline" style="margin-bottom: 16px;">← Powrót do linii</button>
+        <div class="v-card" id="schedule-card">
+          <h2 id="schedule-line-name" class="v-title">Linia 1</h2>
+          <div id="schedule-stops-list">
+            <!-- Dynamicznie generowane -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Widok: O aplikacji -->
+      <section id="view-about" class="view">
+        <div class="v-card">
+          <h2 class="v-title">O aplikacji</h2>
+          <p>PWA dla pasażerów komunikacji miejskiej w Żyrardowie. Działa offline, zapisuje dane w pamięci podręcznej.</p>
+          <p><strong>Linie:</strong> 1, 2, 3 (przykładowe trasy).</p>
+          <p><strong>Cel:</strong> Szybki podgląd rozkładów bez konieczności łączenia z internetem.</p>
+          <hr style="margin: 16px 0; border: none; border-top: 1px solid #e5e5e5;" />
+          <p style="font-size: 0.9rem; color: #666;">Autor: Better DeepSeek | Żyrardów 2026</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dolna nawigacja -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="view-lines">
+        <span class="nav-icon">🚌</span>
+        <span class="nav-label">Linie</span>
+      </button>
+      <button class="nav-btn" data-view="view-about">
+        <span class="nav-icon">ℹ️</span>
+        <span class="nav-label">Informacje</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
