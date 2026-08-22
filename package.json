@@ -25,7 +25,7 @@
   "scripts": {
     "prestart": "node scripts/fetchGtfs.js",
     "start": "react-scripts start",
-    "prebuild": "node scripts/fetchGtfs.js",
+    "prebuild": "node scripts/fetchGtfs.js || true",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"

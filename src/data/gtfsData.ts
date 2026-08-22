@@ -1,5 +1,5 @@
 // Ten plik jest automatycznie generowany przez scripts/fetchGtfs.js
-// W przypadku braku danych – zostanie użyty fallback z data.ts
+// Jeśli skrypt nie zadziała – użyj danych zastępczych z data.ts
 // Aby wygenerować dane GTFS, uruchom: npm run prebuild
 
 import { AppData } from '../types';

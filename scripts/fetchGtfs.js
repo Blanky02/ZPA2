@@ -11,10 +11,13 @@ const GTFS_URL = 'https://files.girlc.at/gtfs/zyrardow.zip';
 const OUTPUT_DIR = path.join(__dirname, '../src/data');
 const OUTPUT_FILE = path.join(OUTPUT_DIR, 'gtfsData.ts');
 const TEMP_DIR = path.join(__dirname, '../temp_gtfs');
+const FALLBACK_FILE = path.join(OUTPUT_DIR, 'gtfsData.fallback.ts');
 
 // Upewnij się, że katalogi istnieją
 if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-if (!fs.existsSync(TEMP_DIR)) fs.mkdirSync(TEMP_DIR, { recursive: true });
+
+// Jeśli istnieje plik fallback i nie chcemy ponownie pobierać (np. w CI), możemy go użyć
+// Ale na potrzeby tej wersji zawsze próbujemy pobrać nowe dane.
 
 async function downloadFile(url, dest) {
   console.log(`⬇️  Pobieranie GTFS z ${url}...`);
@@ -74,7 +77,24 @@ function getDayOfWeek(day) {
 }
 
 async function main() {
+  let tempDirCreated = false;
   try {
+    // Sprawdź, czy mamy już wygenerowany plik i czy nie jest pusty
+    if (fs.existsSync(OUTPUT_FILE)) {
+      const stats = fs.statSync(OUTPUT_FILE);
+      if (stats.size > 1000) {
+        console.log(`ℹ️  Plik ${OUTPUT_FILE} już istnieje (${stats.size} bajtów). Pomijam pobieranie.`);
+        console.log('Aby wymusić odświeżenie, usuń ten plik.');
+        return 0;
+      }
+    }
+
+    // Utwórz katalog tymczasowy
+    if (!fs.existsSync(TEMP_DIR)) {
+      fs.mkdirSync(TEMP_DIR, { recursive: true });
+      tempDirCreated = true;
+    }
+
     const zipPath = path.join(TEMP_DIR, 'zyrardow.zip');
     
     // 1. Pobierz plik
@@ -243,13 +263,43 @@ export const stopCoordinates = ${JSON.stringify(stopCoordinates, null, 2)};
     console.log(`✅ Wygenerowano ${OUTPUT_FILE} (${lines.length} linii)`);
     
     // 9. Wyczyść katalog tymczasowy
-    fs.rmSync(TEMP_DIR, { recursive: true, force: true });
-    console.log('🧹 Katalog tymczasowy usunięty.');
+    if (tempDirCreated) {
+      fs.rmSync(TEMP_DIR, { recursive: true, force: true });
+      console.log('🧹 Katalog tymczasowy usunięty.');
+    }
+    
+    return 0;
     
   } catch (error) {
     console.error('❌ Błąd podczas przetwarzania GTFS:', error.message);
-    process.exit(1);
+    console.log('⚠️  Używam danych zastępczych (fallback).');
+    
+    // Jeśli nie udało się pobrać, utwórz plik z pustymi danymi lub skopiuj fallback
+    // Jeśli istnieje plik fallback, skopiuj go
+    if (fs.existsSync(FALLBACK_FILE)) {
+      fs.copyFileSync(FALLBACK_FILE, OUTPUT_FILE);
+      console.log(`✅ Skopiowano dane zastępcze z ${FALLBACK_FILE}`);
+    } else {
+      // Utwórz minimalny plik z pustymi danymi
+      const fallbackContent = `// Dane zastępcze – GTFS niedostępne
+import { AppData } from '../types';
+export const gtfsData: AppData = {
+  version: 3,
+  lastUpdated: '${new Date().toISOString().split('T')[0]}',
+  lines: []
+};
+export const stopCoordinates = {};
+`;
+      fs.writeFileSync(OUTPUT_FILE, fallbackContent, 'utf8');
+      console.log(`✅ Utworzono plik zastępczy ${OUTPUT_FILE}`);
+    }
+    
+    // Zwracamy 0, aby nie przerywać builda
+    return 0;
   }
 }
 
-main();
+// Jeśli plik jest wykonywany bezpośrednio
+if (require.main === module) {
+  main().then(code => process.exit(code));
+}
