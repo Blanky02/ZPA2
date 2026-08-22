@@ -10,14 +10,14 @@ interface LineCardProps {
 }
 
 export const LineCard: React.FC<LineCardProps> = ({ line, onClick }) => {
-  const { isFavorite, toggleFavorite } = useDataContext();
-  const fav = isFavorite(line.id);
+  const { isFavoriteLine, toggleFavoriteLine } = useDataContext();
+  const fav = isFavoriteLine(line.id);
 
   const stopsPreview = line.directions[0]?.stops.map(s => s.name).join(' → ') || '';
 
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    toggleFavorite(line.id);
+    toggleFavoriteLine(line.id);
   };
 
   return (
