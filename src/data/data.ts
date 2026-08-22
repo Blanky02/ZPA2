@@ -5,10 +5,6 @@ export const initialData: AppData = {
   version: 3,
   lastUpdated: '2026-08-22',
   lines: [
-<<<<<<< HEAD
-    // Linia 1 (istniejąca, rozszerzona o dni tygodnia)
-=======
->>>>>>> 5223e19 (dodano dane z PDF-ów dla lini 0-10)
     {
       id: '1',
       name: 'Linia 1',
