@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 /* Globalne style dla aplikacji – uzupełnienie MUI */
+=======
+>>>>>>> 5223e19 (dodano dane z PDF-ów dla lini 0-10)
 * {
   margin: 0;
   padding: 0;
@@ -9,7 +12,11 @@ body {
   font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
   background-color: #f5f9f5;
   min-height: 100vh;
+<<<<<<< HEAD
   padding-bottom: 80px; /* miejsce na nawigację dolną */
+=======
+  padding-bottom: 80px;
+>>>>>>> 5223e19 (dodano dane z PDF-ów dla lini 0-10)
 }
 
 #root {
@@ -20,7 +27,10 @@ body {
   box-shadow: 0 0 20px rgba(0,0,0,0.05);
 }
 
+<<<<<<< HEAD
 /* Leaflet – poprawki dla dark mode */
+=======
+>>>>>>> 5223e19 (dodano dane z PDF-ów dla lini 0-10)
 .leaflet-tile-pane {
   filter: none !important;
 }

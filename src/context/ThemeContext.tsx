@@ -28,7 +28,10 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     localStorage.setItem('themeMode', newMode);
   };
 
+<<<<<<< HEAD
   // Nasłuchiwanie zmian systemowego motywu – tylko jeśli użytkownik nie wybrał ręcznie
+=======
+>>>>>>> 5223e19 (dodano dane z PDF-ów dla lini 0-10)
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const handleChange = (e: MediaQueryListEvent) => {

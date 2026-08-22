@@ -27,7 +27,10 @@ export const MapView: React.FC = () => {
       attribution: '&copy; OpenStreetMap contributors',
     }).addTo(map);
 
+<<<<<<< HEAD
     // Zbieranie współrzędnych z przystanków
+=======
+>>>>>>> 5223e19 (dodano dane z PDF-ów dla lini 0-10)
     const markers: L.Marker[] = [];
     data.lines.forEach(line => {
       line.directions.forEach(dir => {
