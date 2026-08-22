@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { AppData, Line, Direction, Favorite, FavoriteLine, FavoriteStop, ScheduleFilter, DayType, DayOfWeek, isFavoriteLine, isFavoriteStop } from '../types';
+import { AppData, Line, Direction, Favorite, FavoriteLine, FavoriteStop, ScheduleFilter, DayType, DayOfWeek, Stop, isFavoriteLine, isFavoriteStop } from '../types';
 import { initialData } from '../data/data';
 
 type DataContextType = {
