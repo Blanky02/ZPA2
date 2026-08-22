@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode, useMemo } from 'react';
 import { AppData, Line, Direction, Favorite, FavoriteLine, FavoriteStop, ScheduleFilter, DayType, DayOfWeek, isFavoriteLine, isFavoriteStop } from '../types';
-import { initialData } from '../data/data';
+import { getGtfsData } from '../data/useGtfsData';
 
 type DataContextType = {
   data: AppData;
@@ -34,7 +34,7 @@ const loadFavorites = (): Favorite[] => {
 };
 
 export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [data] = useState<AppData>(initialData);
+  const [data] = useState<AppData>(() => getGtfsData());
   const [favorites, setFavorites] = useState<Favorite[]>(loadFavorites);
   const [filter, setFilter] = useState<ScheduleFilter>({
     lineId: '',
@@ -88,7 +88,6 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const dir = getDirection(lineId, directionId);
     if (!dir) return [];
     return dir.stops.map(stop => {
-      // Filtrowanie czasów w zależności od dayType i opcjonalnie dnia tygodnia
       const filteredTimes = stop.times.filter(t => {
         if (dayType === 'all') return true;
         if (dayType === 'weekday') return t.dayTypes?.includes('weekday') ?? false;
